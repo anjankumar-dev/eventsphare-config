@@ -16,9 +16,9 @@ spring:
     openfeign:
       client:
         config:
-          venue-service:
+          resource-service:
             connectTimeout: 3000
-            readTimeout: 3000
+            readTimeout: 5000
       circuitbreaker:
         enabled: true
 
