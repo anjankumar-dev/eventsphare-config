@@ -38,43 +38,26 @@ eureka:
   instance:
     prefer-ip-address: true
 
+# Resilience4j Circuit Breaker Configuration
 resilience4j:
   circuitbreaker:
     instances:
       venueService:
-        slidingWindowSize: 10
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 5
         minimumNumberOfCalls: 5
         failureRateThreshold: 50
         waitDurationInOpenState: 10s
         permittedNumberOfCallsInHalfOpenState: 3
-
-      resourceService:
-        slidingWindowSize: 10
-        minimumNumberOfCalls: 5
-        failureRateThreshold: 50
-        waitDurationInOpenState: 10s
-        permittedNumberOfCallsInHalfOpenState: 3
-
-  retry:
-    instances:
-      venueService:
-        maxAttempts: 3
-        waitDuration: 1s
-        enableExponentialBackoff: true
-        exponentialBackoffMultiplier: 2
-
-      resourceService:
-        maxAttempts: 3
-        waitDuration: 1s
-        enableExponentialBackoff: true
-        exponentialBackoffMultiplier: 2
-
-  bulkhead:
-    instances:
-      venueService:
-        maxConcurrentCalls: 5
-        maxWaitDuration: 0
-
-      resourceService:
-        maxConcurrentCalls: 5
-        maxWaitDuration: 0
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+ 
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
