@@ -19,6 +19,8 @@ spring:
           venue-service:
             connectTimeout: 3000
             readTimeout: 3000
+      circuitbreaker:
+        enabled: true
 
   jpa:
     hibernate:
