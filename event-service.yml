@@ -23,6 +23,8 @@ spring:
         enabled: true
         alphanumeric-ids:
           enabled: true
+        resilience4j:
+          disable-time-limiter: true
 
   jpa:
     hibernate:
